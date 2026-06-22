@@ -1,0 +1,19 @@
+<h2>Add Favorite Pokemon</h2>
+<form [formGroup] = "pokemonForm" (ngSubmit)="onSubmit()">
+    <input type="text" formControlName="name" placeholder="Pokemon Name">
+    <input type="text" formControlName="type" placeholder="Pokemon Type">
+    <input type="number" formControlName="level" placeholder="Pokemon Level">
+    <input type="text" formControlName="nature" placeholder="Pokemon nature">
+    <button type="submit" [disabled]="!pokemonForm.valid">Save to Database</button>
+</form>
+
+<hr>
+<h3>Caught Pokemon: </h3>
+<ul>
+    @for(pokemon of pokemonService.pokemonList(); track pokemon._id){
+        <li>
+            {{pokemon.name}} - {{pokemon.type}}
+            (level {{pokemon.level}}) - {{pokemon.nature}}
+        </li>
+    }
+</ul>
